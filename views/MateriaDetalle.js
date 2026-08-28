@@ -168,11 +168,11 @@ export default function MateriaDetalle({ route, navigation }) {
     };
 
     if (Platform.OS === 'web') {
-      if (window.confirm(`¿Quitar a ${nombre} de esta materia?`)) quitar();
+      if (window.confirm('¿Quitar a ' + nombre + ' de esta materia?')) quitar();
       return;
     }
 
-    Alert.alert('Quitar estudiante', `¿Quitar a ${nombre} de esta materia?`, [
+    Alert.alert('Quitar estudiante', '¿Quitar a ' + nombre + ' de esta materia?', [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Quitar', style: 'destructive', onPress: quitar },
     ]);
@@ -370,7 +370,7 @@ export default function MateriaDetalle({ route, navigation }) {
                     {estudiante.username}
                   </Text>
                   <Text style={[typography.caption, styles.studentEmail]} numberOfLines={1}>
-                    {estudiante.email}{estudiante.ci ? ` · CI: ${estudiante.ci}` : ''}
+                    {estudiante.email}{estudiante.ci ? ' · CI: ' + estudiante.ci : ''}
                   </Text>
                 </View>
                 <Ionicons name="add-circle-outline" size={22} color={colors.primary} />

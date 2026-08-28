@@ -67,7 +67,7 @@ export default function Home({ navigation }) {
         <View>
           <Text style={typography.h2}>¡Hola, {user?.username}!</Text>
           <Text style={typography.bodyMuted}>
-            {isDocente ? 'Administra tus materias y tareas.' : `Tienes ${pendientes.length} tarea(s) pendientes esta semana.`}
+            {isDocente ? 'Administra tus materias y tareas.' : 'Tienes ' + pendientes.length + ' tarea(s) pendientes esta semana.'}
           </Text>
         </View>
 

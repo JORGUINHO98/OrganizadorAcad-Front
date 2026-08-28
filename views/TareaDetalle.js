@@ -151,7 +151,7 @@ export default function TareaDetalle({ route, navigation }) {
 
   const handleAbrirArchivo = () => {
     if (tarea?.archivoAdjunto?.url) {
-      Linking.openURL(`${BASE_URL}${tarea.archivoAdjunto.url}`);
+      Linking.openURL(BASE_URL + tarea.archivoAdjunto.url);
     }
   };
 

@@ -123,7 +123,7 @@ export default function Materias({ navigation }) {
                 <View style={styles.cardContent}>
                   <Text style={styles.materiaName} numberOfLines={1}>{item.nombre}</Text>
                   <Text style={styles.materiaSubtitle} numberOfLines={1}>
-                    {item.usuarioId?.username ? `Docente: ${item.usuarioId.username}` : 'Docente: No asignado'}
+                    {item.usuarioId?.username ? 'Docente: ' + item.usuarioId.username : 'Docente: No asignado'}
                   </Text>
                   <View style={styles.cardFooter}>
                     <Text style={styles.tareaCountText}>

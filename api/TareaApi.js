@@ -6,35 +6,35 @@ export async function getTareas({ materiaId, completada, prioridad } = {}) {
   if (materiaId) params.append('materiaId', materiaId);
   if (completada !== undefined) params.append('completada', completada);
   if (prioridad) params.append('prioridad', prioridad);
-  const query = params.toString() ? `?${params.toString()}` : '';
-  return apiFetch(`/tareas${query}`);
+  const query = params.toString() ? '?' + params.toString() : '';
+  return apiFetch('/tareas' + query);
 }
 
 export async function getTareasPendientes({ materiaId } = {}) {
-  const query = materiaId ? `?materiaId=${materiaId}` : '';
-  return apiFetch(`/tareas/pendientes${query}`);
+  const query = materiaId ? '?materiaId=' + materiaId : '';
+  return apiFetch('/tareas/pendientes' + query);
 }
 
 export async function crearTarea(materiaId, payload) {
-  return apiFetch(`/tareas/${materiaId}`, {
+  return apiFetch('/tareas/' + materiaId, {
     method: 'POST',
     body: JSON.stringify(payload),
   });
 }
 
 export async function actualizarTarea(materiaId, tareaId, payload) {
-  return apiFetch(`/tareas/${materiaId}/${tareaId}`, {
+  return apiFetch('/tareas/' + materiaId + '/' + tareaId, {
     method: 'PUT',
     body: JSON.stringify(payload),
   });
 }
 
 export async function eliminarTarea(materiaId, tareaId) {
-  return apiFetch(`/tareas/${materiaId}/${tareaId}`, { method: 'DELETE' });
+  return apiFetch('/tareas/' + materiaId + '/' + tareaId, { method: 'DELETE' });
 }
 
 export async function toggleCompletada(materiaId, tareaId) {
-  return apiFetch(`/tareas/${materiaId}/${tareaId}/completar`, { method: 'PATCH' });
+  return apiFetch('/tareas/' + materiaId + '/' + tareaId + '/completar', { method: 'PATCH' });
 }
 
 // file = el "asset" que devuelve expo-document-picker: { uri, name, mimeType, size, file? }
@@ -56,9 +56,9 @@ export async function subirAdjunto(materiaId, tareaId, file) {
     });
   }
 
-  return apiFetchFormData(`/tareas/${materiaId}/${tareaId}/adjunto`, formData);
+  return apiFetchFormData('/tareas/' + materiaId + '/' + tareaId + '/adjunto', formData);
 }
 
 export async function eliminarAdjunto(materiaId, tareaId) {
-  return apiFetch(`/tareas/${materiaId}/${tareaId}/adjunto`, { method: 'DELETE' });
+  return apiFetch('/tareas/' + materiaId + '/' + tareaId + '/adjunto', { method: 'DELETE' });
 }
