@@ -1,4 +1,4 @@
-export const BASE_URL = 'http://192.168.3.179:5000';
+export const BASE_URL = 'http://10.178.79.20:5000';
 
 let tokenActual = null;
 let onSesionExpirada = null;
@@ -26,10 +26,10 @@ export async function apiFetch(path, options = {}) {
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
 
   if (tokenActual) {
-    headers.Authorization = 'Bearer ${tokenActual}';
+    headers.Authorization = 'Bearer ' + tokenActual;
   }
 
-  const respuesta = await fetch('${BASE_URL}/api${path}', {
+  const respuesta = await fetch(BASE_URL + '/api' + path, {
     ...options,
     headers,
   });
@@ -52,10 +52,10 @@ export async function apiFetchFormData(path, formData) {
   const headers = {};
 
   if (tokenActual) {
-    headers.Authorization = 'Bearer ${tokenActual}';
+    headers.Authorization = 'Bearer ' + tokenActual;
   }
 
-  const respuesta = await fetch('${BASE_URL}/api${path}', {
+  const respuesta = await fetch(BASE_URL + '/api' + path, {
     method: 'POST',
     headers,
     body: formData,
