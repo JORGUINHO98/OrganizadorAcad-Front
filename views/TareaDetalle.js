@@ -132,19 +132,26 @@ export default function TareaDetalle({ route, navigation }) {
   };
 
   const handleEliminarArchivo = () => {
+    const eliminar = async () => {
+      try {
+        await eliminarAdjunto(materiaId, tareaId);
+        cargarTarea();
+      } catch (e) {
+        Alert.alert('Error', e.message);
+      }
+    };
+
+    if (Platform.OS === 'web') {
+      if (window.confirm('¿Quitar el archivo adjunto?')) eliminar();
+      return;
+    }
+
     Alert.alert('Eliminar archivo', '¿Quitar el archivo adjunto?', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Eliminar',
         style: 'destructive',
-        onPress: async () => {
-          try {
-            await eliminarAdjunto(materiaId, tareaId);
-            cargarTarea();
-          } catch (e) {
-            Alert.alert('Error', e.message);
-          }
-        },
+        onPress: eliminar,
       },
     ]);
   };

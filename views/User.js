@@ -46,7 +46,7 @@ export default function User() {
           <Text style={styles.rolText}>{user?.rol?.nombre?.toUpperCase()}</Text>
         </View>
       </View>
-      <View style={styles.options}>
+      {/* <View style={styles.options}>
         {OPCIONES.map((op) => (
           <TouchableOpacity key={op.label} style={styles.optionRow}>
             <Ionicons name={op.icon} size={18} color={colors.textMuted} />
@@ -59,7 +59,7 @@ export default function User() {
           <Text style={[styles.optionText, { color: colors.danger }]}>Eliminar Cuenta</Text>
           <Ionicons name="chevron-forward" size={16} color={colors.textLight} />
         </TouchableOpacity>
-      </View>
+      </View> */}
 
       <Button
         title="Cerrar Sesión"

@@ -1,4 +1,4 @@
-export const BASE_URL = 'http://10.178.79.20:5000';
+export const BASE_URL = 'http://192.168.0.30:5000';
 
 let tokenActual = null;
 let onSesionExpirada = null;
